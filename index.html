@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tolki g Photo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #0a0a0f, #000);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      background: linear-gradient(90deg, #00ffff, #8f00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffff; }
+      to { text-shadow: 0 0 20px #8f00ff; }
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: #ccc;
+    }
+
+    .upload-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      padding: 40px;
+      margin-top: 40px;
+      transition: 0.3s;
+    }
+
+    .upload-box:hover {
+      border-color: #00ffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    label {
+      background: linear-gradient(90deg, #00ffff, #8f00ff);
+      padding: 12px 24px;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .generate-btn {
+      margin-top: 30px;
+      padding: 12px 28px;
+      background: linear-gradient(90deg, #8f00ff, #00ffff);
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .generate-btn:hover {
+      opacity: 0.8;
+    }
+
+    .result {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .loading {
+      margin-top: 20px;
+      display: none;
+      font-size: 1.1em;
+      color: #00ffff;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Tolki g Photo</h1>
+    <p>Ubah gambar menjadi video bercakap menggunakan kuasa AI</p>
+  </header>
+
+  <div class="upload-box">
+    <p>Muat naik gambar anda untuk mula</p>
+    <input type="file" id="photoUpload" accept="image/*">
+    <label for="photoUpload">Pilih Gambar</label>
+    <button class="generate-btn" onclick="generate()">Jana Video</button>
+    <div class="loading" id="loading">⚙️ AI sedang memproses...</div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <footer>© 2025 AI Tolki g Photo – Demo Teknologi AI</footer>
+
+  <script>
+    function generate() {
+      const fileInput = document.getElementById('photoUpload');
+      const loading = document.getElementById('loading');
+      const result = document.getElementById('result');
+      
+      if (!fileInput.files.length) {
+        alert('Sila pilih gambar dahulu!');
+        return;
+      }
+
+      loading.style.display = 'block';
+      result.innerHTML = '';
+
+      setTimeout(() => {
+        loading.style.display = 'none';
+        result.innerHTML = `
+          <video width="300" autoplay loop muted style="border-radius: 10px; border: 2px solid #00ffff;">
+            <source src="https://cdn.pixabay.com/vimeo/332997739/ai-18570.mp4?width=640&hash=dc53f9aeb2b7d1e6b3c0b10dbfba8938b8b6d891" type="video/mp4">
+          </video>
+          <p style="margin-top:10px;color:#ccc;">🎬 Demo video AI (contoh sahaja)</p>
+        `;
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
